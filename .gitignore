@@ -1,0 +1,25 @@
+# Recreated Vivado projects
+/build/
+/*.xpr
+/*.cache/
+/*.gen/
+/*.hw/
+/*.ip_user_files/
+/*.runs/
+/*.sim/
+/*.srcs/
+
+# Vivado working files
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+
+# Windows and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+
+# Keep exported RTL, testbenches, constraints, .bit and .rpt files.
