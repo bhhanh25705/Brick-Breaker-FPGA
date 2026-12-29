@@ -1,4 +1,4 @@
-# Recreated Vivado projects
+# Du an Vivado duoc tao lai
 /build/
 /*.xpr
 /*.cache/
@@ -9,17 +9,17 @@
 /*.sim/
 /*.srcs/
 
-# Vivado working files
+# Tep lam viec do Vivado sinh ra
 .Xil/
 *.jou
 *.log
 *.str
 *.wdb
 
-# Windows and editor files
+# Tep tam cua Windows va trinh soan thao
 Thumbs.db
 Desktop.ini
 .DS_Store
 *.swp
 
-# Keep exported RTL, testbenches, constraints, .bit and .rpt files.
+# Giu lai RTL, tep kiem thu, rang buoc, tep .bit va .rpt da xuat.

@@ -1,31 +1,15 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
 // Create Date: 12/24/2026 05:00:07 PM
-// Design Name: 
 // Module Name: tb_brick_breaker
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
 // Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 module tb_brick_breaker;
 
     reg clk = 0;
-    always #5 clk = ~clk;            // Clock 100 MHz
+    always #5 clk = ~clk;            // Xung nhip 100 MHz
 
     reg game_clk = 0;
-    always #20 game_clk = ~game_clk; // Clock 25 MHz
+    always #20 game_clk = ~game_clk; // Xung nhip 25 MHz
 
     reg game_done = 0;
     reg vga_done = 0;
@@ -41,7 +25,7 @@ module tb_brick_breaker;
         .failures(top_errors)
     );
 
-    // Tin hieu game
+    // Tin hieu tro choi
     reg reset = 0;
     reg vsync = 1;
     reg right = 0;
@@ -146,7 +130,7 @@ module tb_brick_breaker;
         .VGA_B(b)
     );
 
-    // Khoi chia clock va dieu khien VGA
+    // Khoi chia xung nhip va dieu khien VGA
 
     reg vga_reset = 0;
 
@@ -452,7 +436,7 @@ module tb_brick_breaker;
     initial begin
 
         $display("START GAME/COIN TESTS AT 25 MHz");
-        // TC01: Kiem tra reset
+        // TC01: Kiem tra dat lai
         #8 reset = 1;
         #120 reset = 0;
         #40;
@@ -1194,9 +1178,7 @@ module tb_brick_breaker;
 
         wait (game_done && vga_done && top_done);
 
-        $display("================================");
         $display("BRICK BREAKER SHOP FINAL TEST SUMMARY");
-        $display("================================");
 
         $display("Game/Coin/Shop errors : %0d", errors);
         $display("VGA/Clock errors      : %0d", vga_errors);
@@ -1219,7 +1201,6 @@ module tb_brick_breaker;
 
         $display("Simulation time: %0t", $time);
 
-        $display("================================");
 
         $finish;
 
@@ -1271,7 +1252,7 @@ module tb_top_25mhz_v3 (
     integer pause_count = 0;
     integer old_paddle;
 
-    // 1. Khoi top cua he thong
+    // 1. Khoi cap cao nhat cua he thong
 
     brick_breaker_top dut (
         .clk_100mhz(clk),
@@ -1505,7 +1486,7 @@ module tb_top_25mhz_v3 (
 
         $display("START TOP/INPUT/LFSR TESTS");
 
-        // TC01: Kiem tra reset
+        // TC01: Kiem tra dat lai
 
         #1;
 
@@ -1646,7 +1627,7 @@ module tb_top_25mhz_v3 (
             "Pause state remains stable across VGA frame"
         );
 
-        // TC07: Reset toan bo he thong
+        // TC07: Dat lai toan bo he thong
 
         btn_pause = 0;
 
@@ -1704,7 +1685,7 @@ module tb_top_25mhz_v3 (
 
         test_item(2'b11);
 
-        // Kiem tra Shop bang tin hieu nut nhan thuc te
+        // Kiem tra cua hang bang tin hieu nut nhan thuc te
 
         // Nhan BTN0 va BTN1 de mo cua hang
 

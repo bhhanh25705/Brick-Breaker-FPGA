@@ -1,23 +1,7 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
 // Create Date: 11/17/2026 01:23:03 PM
-// Design Name: 
 // Module Name: video_renderer
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
 // Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 module video_renderer (
     input wire video_on,
@@ -92,10 +76,10 @@ module video_renderer (
         input [1:0] idx;
         begin
             case (idx)
-                2'd0: ball_rgb = 12'hFFF; // White
-                2'd1: ball_rgb = 12'h238; // Navy Blue
-                2'd2: ball_rgb = 12'hA64; // Brown
-                2'd3: ball_rgb = 12'hF6C; // Pink
+                2'd0: ball_rgb = 12'hFFF; // Trang
+                2'd1: ball_rgb = 12'h238; // Xanh duong dam
+                2'd2: ball_rgb = 12'hA64; // Nau
+                2'd3: ball_rgb = 12'hF6C; // Hong
                 default: ball_rgb = 12'hFFF;
             endcase
         end
@@ -105,10 +89,10 @@ function [11:0] bg_rgb;
     input [1:0] idx;
     begin
         case (idx)
-            2'd0: bg_rgb = 12'h124; // Dark Navy
-            2'd1: bg_rgb = 12'h314; // Dark Purple
-            2'd2: bg_rgb = 12'h8AC; // Light Blue
-            2'd3: bg_rgb = 12'hCB8; // Sand Beige
+            2'd0: bg_rgb = 12'h124; // Xanh duong rat dam
+            2'd1: bg_rgb = 12'h314; // Tim dam
+            2'd2: bg_rgb = 12'h8AC; // Xanh nhat
+            2'd3: bg_rgb = 12'hCB8; // Be cat
             default: bg_rgb = 12'h124;
         endcase
     end
@@ -118,10 +102,10 @@ function [11:0] pad_rgb;
     input [1:0] idx;
     begin
         case (idx)
-            2'd0: pad_rgb = 12'h58B; // Steel Blue
-            2'd1: pad_rgb = 12'hFD0; // Light Yellow
-            2'd2: pad_rgb = 12'hA33; // Dark Red
-            2'd3: pad_rgb = 12'h276; // Dark Teal
+            2'd0: pad_rgb = 12'h58B; // Xanh thep
+            2'd1: pad_rgb = 12'hFD0; // Vang nhat
+            2'd2: pad_rgb = 12'hA33; // Do dam
+            2'd3: pad_rgb = 12'h276; // Xanh ngoc dam
             default: pad_rgb = 12'h58B;
         endcase
     end
@@ -599,7 +583,7 @@ module status_text_renderer (
 
         case (game_state)
 
-            // START
+            // Bat dau
             3'd0: case (char_idx)
                 4'd2: ch="S";
                 4'd3: ch="T";
@@ -609,7 +593,7 @@ module status_text_renderer (
                 default: ch=" ";
             endcase
 
-            // PAUSE
+            // Tam dung
             3'd2: case (char_idx)
                 4'd2: ch="P";
                 4'd3: ch="A";
@@ -619,7 +603,7 @@ module status_text_renderer (
                 default: ch=" ";
             endcase
 
-            // GAME OVER
+            // Ket thuc tro choi
             3'd3: case (char_idx)
                 4'd0: ch="G";
                 4'd1: ch="A";
@@ -632,7 +616,7 @@ module status_text_renderer (
                 default: ch=" ";
             endcase
 
-            // WIN
+            // Chien thang
             3'd4: case (char_idx)
                 4'd3: ch="W";
                 4'd4: ch="I";
@@ -640,7 +624,7 @@ module status_text_renderer (
                 default: ch=" ";
             endcase
 
-            // LEVEL COMPLETE
+            // Hoan thanh cap do
             3'd6: case (char_idx)
                 4'd0: ch="L";
                 4'd1: ch="E";
@@ -677,8 +661,8 @@ module status_text_renderer (
 
 endmodule
 
-// GIAO DIEN SHOP:
-// SHOP / > BALL / > BACKGROUND / > PADDLE / > EXIT + O MAU XEM TRUOC
+// Giao dien cua hang:
+// Cua hang / > Bong / > Nen / > Thanh do / > Thoat + o mau xem truoc
 
 module shop_ui_renderer (
     input wire [9:0]  x,
@@ -763,7 +747,7 @@ module shop_ui_renderer (
 
         case (line_id)
 
-            // SHOP / PREVIEW
+            // Cua hang / Xem truoc
             3'd0: begin
                 if (shop_preview) begin
                     case (char_idx)
@@ -787,7 +771,7 @@ module shop_ui_renderer (
                 end
             end
 
-            // BALL
+            // Bong
             3'd1: case (char_idx)
                 4'd0: ch=selected_row ? ">" : " ";
                 4'd2: ch="B";
@@ -797,7 +781,7 @@ module shop_ui_renderer (
                 default: ch=" ";
             endcase
 
-            // BACKGROUND
+            // Nen
             3'd2: case (char_idx)
                 4'd0:  ch=selected_row ? ">" : " ";
                 4'd2:  ch="B";
@@ -813,7 +797,7 @@ module shop_ui_renderer (
                 default: ch=" ";
             endcase
 
-            // PADDLE
+            // Thanh do
             3'd3: case (char_idx)
                 4'd0: ch=selected_row ? ">" : " ";
                 4'd2: ch="P";
@@ -825,7 +809,7 @@ module shop_ui_renderer (
                 default: ch=" ";
             endcase
 
-            // EXIT / BACK
+            // Thoat / Quay lai
             3'd4: begin
                 if (shop_preview) begin
                     case (char_idx)

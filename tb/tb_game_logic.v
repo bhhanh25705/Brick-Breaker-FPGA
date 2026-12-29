@@ -1,26 +1,10 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
 // Create Date: 12/24/2026 05:15:23 PM
-// Design Name: 
 // Module Name: tb_game_logic
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
 // Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 `timescale 1ns / 1ps
-// Testbench kiem thu khoi Game Logic
+// Kiem thu khoi xu ly tro choi
 
 module tb_game_logic;
     reg clk=0, reset=0, vsync=1;
@@ -135,7 +119,7 @@ module tb_game_logic;
         bg_price=decimal(dut.BG_PRICE_BCD);
         pad_price=decimal(dut.PAD_PRICE_BCD);
 
-        // TC01: Kiem tra chuyen dong va trang thai game
+        // TC01: Kiem tra chuyen dong va trang thai tro choi
         right=1; frame;
         check(px==286 && bx==322,"IDLE: paddle right and ball follows");
         right=0; left=1; frame;
@@ -241,7 +225,7 @@ module tb_game_logic;
         keys(3'b100);
         check(state==1,"Resume PLAY");
 
-        // TC07: Hoan thanh cap do, luu so coin sau khi nhan thuong neu co
+        // TC07: Hoan thanh cap do, luu so xu sau khi nhan thuong neu co
         @(negedge clk); dut.brick_grid=48'h000000000004;
         hit_brick;
         check(state==6 && level==1 && grid==0,"Last brick completes level");
@@ -274,7 +258,7 @@ module tb_game_logic;
         hit_brick;
         check(state==4,"Last brick at level 3: WIN");
 
-        // TC09: Reset toan bo va xoa du lieu luu trong phien choi
+        // TC09: Dat lai toan bo va xoa du lieu luu trong phien choi
         @(negedge clk); reset=1;
         @(negedge clk);
         check(state==0 && level==1 && lives==3 && score==0 &&

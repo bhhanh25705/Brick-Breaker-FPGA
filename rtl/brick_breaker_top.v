@@ -1,23 +1,7 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
 // Create Date: 11/05/2026 03:42:31 PM
-// Design Name: 
 // Module Name: brick_breaker_top
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
 // Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 module brick_breaker_top (
     input wire clk_100mhz,
@@ -35,7 +19,7 @@ module brick_breaker_top (
     output wire [3:0] VGA_B
 );
 
-    // 1. CLOCK DIVIDER: 100 MHz -> 25 MHz
+    // 1. Bo chia xung nhip: 100 MHz -> 25 MHz
 
     wire clk_25mhz;
     wire sys_reset;
@@ -48,7 +32,7 @@ module brick_breaker_top (
 
     assign sys_reset = reset;
 
-    // 2. RESET SYNCHRONIZER
+    // 2. Khoi dong bo tin hieu dat lai
 
     (* ASYNC_REG = "TRUE" *)
     reg [1:0] rst25_pipe = 2'b11;
@@ -62,7 +46,7 @@ module brick_breaker_top (
 
     wire reset_25 = rst25_pipe[1];
 
-    // 3. VGA CONTROLLER
+    // 3. Khoi dieu khien VGA
 
     wire video_on;
     wire [9:0] x, y;
@@ -77,7 +61,7 @@ module brick_breaker_top (
         .y(y)
     );
 
-    // 4. INPUT CONTROLLER - 25 MHz
+    // 4. Khoi xu ly nut nhan - 25 MHz
 
     wire move_right;
     wire move_left;
@@ -96,7 +80,7 @@ module brick_breaker_top (
         .pause_pulse(pause_pulse)
     );
 
-    // 5. GAME SIGNALS
+    // 5. Tin hieu tro choi
 
     wire [9:0] paddle_x;
     wire [9:0] ball_x, ball_y;
@@ -122,13 +106,13 @@ module brick_breaker_top (
     wire [1:0] bg_color_sel;
     wire [1:0] paddle_color_sel;
 
-    // 6. LED STATUS
+    // 6. Tin hieu trang thai LED
 
     assign led[0] = move_right;
     assign led[1] = move_left;
     assign led[2] = (game_state == 3'd2);
 
-    // 7. POWER-UP SIGNALS
+    // 7. Tin hieu vat pham ho tro
 
     wire brick_broken_pulse;
     wire [9:0] spawn_x, spawn_y;
@@ -141,7 +125,7 @@ module brick_breaker_top (
     wire effect_expand_paddle;
     wire effect_bonus_score;
 
-    // 8. GAME LOGIC - 25 MHz
+    // 8. Khoi xu ly tro choi - 25 MHz
 
     game_logic logic_inst (
         .clk_100mhz(clk_25mhz),
@@ -185,7 +169,7 @@ module brick_breaker_top (
         .paddle_color_sel(paddle_color_sel)
     );
 
-    // 9. POWER-UP LFSR - 25 MHz
+    // 9. Khoi sinh vat pham bang LFSR - 25 MHz
 
     powerup_lfsr powerup_inst (
         .clk_100mhz(clk_25mhz),
@@ -211,7 +195,7 @@ module brick_breaker_top (
         .effect_bonus_score(effect_bonus_score)
     );
 
-    // 10. VIDEO RENDERER
+    // 10. Khoi tao hinh anh
 
     video_renderer renderer_inst (
         .video_on(video_on),

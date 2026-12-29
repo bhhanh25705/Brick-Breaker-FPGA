@@ -1,23 +1,7 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
 // Create Date: 11/17/2026 02:10:35 PM
-// Design Name: 
 // Module Name: game_logic
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
 // Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 module game_logic (
     input wire clk_100mhz,
@@ -47,12 +31,12 @@ module game_logic (
     output reg [15:0] coin_bcd,
     output reg [2:0]  game_state,
 
-    // Thong so Shop
+    // Thong so cua hang
     output reg        shop_preview,
     output reg [1:0]  shop_preview_idx,
     output wire       shop_preview_owned,
     output wire [15:0] shop_price_bcd,
-    output reg [1:0]  shop_cursor,      // 0: BALL, 1: BG, 2: PAD, 3: EXIT
+    output reg [1:0]  shop_cursor,      // 0: Bong, 1: Nen, 2: Thanh do, 3: Thoat
     output reg [1:0]  ball_color_sel,
     output reg [1:0]  bg_color_sel,
     output reg [1:0]  paddle_color_sel
@@ -227,7 +211,7 @@ module game_logic (
             else begin row = 2'd0; in_r = 1'b0; end
 
             if (in_c && in_r) begin
-                idx   = {row, col}; // row * 8 + col
+                idx   = {row, col}; // Chi so = hang * 8 + cot
                 btype = grid[{idx, 1'b0} +: 2];
                 check_point_brick = {(btype != 2'b00), row, col};
             end else begin
@@ -350,7 +334,7 @@ module game_logic (
         end else begin
             brick_broken_pulse <= 1'b0;
 
-            // Cap nhat high score lien tuc
+            // Cap nhat diem cao nhat lien tuc
             if (score_bcd > high_score_bcd)
                 high_score_bcd <= score_bcd;
 
@@ -452,7 +436,7 @@ module game_logic (
 
             end else if (pause_pulse) begin
 
-                // Nut BTN2 Start / Pause / Restart
+                // Nut BTN2 bat dau / tam dung / choi lai
                 case (game_state)
                     STATE_IDLE:  game_state <= STATE_PLAY;
                     STATE_PLAY:  game_state <= STATE_PAUSE;
@@ -512,7 +496,7 @@ module game_logic (
 
                     if (next_by + BALL_SIZE >= LAVA_Y_TOP) begin
 
-                        // Roi xuong lava
+                        // Roi xuong dung nham
                         paddle_w     <= PADDLE_W_DEF;
                         expand_timer <= 10'd0;
 

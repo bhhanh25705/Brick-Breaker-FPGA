@@ -1,23 +1,7 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
 // Create Date: 12/24/2026 05:45:27 PM
-// Design Name: 
 // Module Name: tb_video_renderer
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
 // Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 module tb_video_renderer;
     reg video_on=1;
@@ -86,7 +70,7 @@ module tb_video_renderer;
     endtask
 
     initial begin
-        // Bang mau tham chieu cua video_renderer
+        // Bang mau tham chieu cua khoi tao hinh anh
         // Cap nhat cac gia tri nay neu thay doi bang mau
         ball_colors[0]=12'hFFF; ball_colors[1]=12'h238;
         ball_colors[2]=12'hA64; ball_colors[3]=12'hF6C;
@@ -110,7 +94,7 @@ module tb_video_renderer;
         pixel(320,354,12'h000,"VGA blanking");
         video_on=1;
 
-        // TC02: Kiem tra HUD va vat pham
+        // TC02: Kiem tra vung thong tin va vat pham
         pixel(20,8,12'hFFF,"Score digit");
         pixel(150,8,12'hFD0,"High score digit");
         pixel(386,8,12'h3F3,"Coin digit");
@@ -141,7 +125,7 @@ module tb_video_renderer;
         state=4; pixel(286,220,12'h3F3,"WIN text");
         state=6; pixel(154,220,12'hFF4,"LEVEL COMPLETE text");
 
-        // TC05: Kiem tra chu, lua chon va xem truoc mau trong Shop
+        // TC05: Kiem tra chu, lua chon va xem truoc mau trong cua hang
         state=5; cursor=0; preview=0; owned=1;
         pixel(130,150,12'hFFF,"Shop border");
         pixel(140,160,12'h113,"Shop background");

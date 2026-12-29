@@ -1,6 +1,6 @@
-# Brick Breaker FPGA - Vivado 2022.2
-# Run from the Vivado Tcl Console:
-# source {path/to/Brick-Breaker-FPGA/scripts/create_project.tcl}
+# Tao du an Brick Breaker tren FPGA - Vivado 2022.2
+# Chay lenh sau trong Tcl Console cua Vivado:
+# source {duong/dan/Brick-Breaker-FPGA/scripts/create_project.tcl}
 
 set script_dir [file dirname [file normalize [info script]]]
 set repo_dir [file normalize [file join $script_dir ..]]
