@@ -1159,7 +1159,6 @@ module tb_brick_breaker;
 
             vga_errors = vga_errors + 1;
 
-        $display("--------------------------------");
         $display("Total pixels   : %0d", vi);
         $display("Visible pixels : %0d", visible);
         $display("HSYNC low      : %0d", hlow);
